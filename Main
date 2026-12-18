@@ -1,0 +1,515 @@
+# ===== Apple Watch Project | Mehak Sharma | CEC CGC Landran =====
+# Paste this whole cell into Google Colab and press Run (needs internet for images/Tailwind).
+import html as _h
+from IPython.display import HTML, display
+
+page = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Watch Series 10 • Ultra Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --apple-black: #111111;
+        }
+
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .watch-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #ff2d55, #0071e3);
+            z-index: 50;
+        }
+
+        .animate-scroll {
+            animation: scroll 1.5s infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(20px); }
+        }
+
+        .view{display:none}.view.on{display:block;animation:fi .5s}
+        @keyframes fi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+        .err{border-color:#f43f5e!important}
+        @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+        @keyframes rot{to{--a:360deg}}
+        .idborder{background:conic-gradient(from var(--a),#60a5fa,#a78bfa,#f472b6,#fbbf24,#60a5fa);animation:rot 6s linear infinite}
+        .glowav{box-shadow:0 0 50px rgba(167,139,250,.6)}
+        @keyframes pop{from{transform:scale(0)}}
+        @keyframes sp{to{transform:rotate(360deg)}}
+    </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    <!-- Progress Bar -->
+    <div id="progress-bar" class="scroll-progress w-0"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-black/80 backdrop-blur-lg z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div onclick="go('home')" class="flex items-center gap-2 font-semibold text-xl cursor-pointer">
+                    <i class="fa-brands fa-apple text-2xl"></i>
+                    <span>Watch</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                    <a href="#" onclick="event.preventDefault();pick('s10')" class="hover:text-gray-400 transition-colors">Series 10</a>
+                    <a href="#" onclick="event.preventDefault();pick('u2')" class="hover:text-gray-400 transition-colors">Ultra 2</a>
+                    <a href="#" onclick="event.preventDefault();pick('se')" class="hover:text-gray-400 transition-colors">SE</a>
+                    <a href="#" onclick="event.preventDefault();go('checkout')" class="text-blue-400">Compare</a>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button onclick="go('checkout')"
+                        class="bg-white text-black px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-gray-200 transition-colors">
+                    Buy
+                </button>
+                <button class="text-white">
+                    <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="view on" id="v-home">
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full text-sm">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    New
+                </div>
+
+                <h1 class="text-7xl md:text-8xl font-semibold tracking-tighter leading-none">
+                    Apple Watch.<br>
+                    <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">It's personal.</span>
+                </h1>
+
+                <p class="text-2xl text-gray-400 max-w-md">
+                    The ultimate health and fitness companion.
+                    Smarter. Stronger. More capable than ever.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="go('checkout')"
+                            class="bg-white text-black px-10 py-4 rounded-3xl text-lg font-semibold hover:scale-105 transition-transform">
+                        Buy Now
+                    </button>
+                    <button onclick="watchVideo()"
+                            class="border border-white/50 px-8 py-4 rounded-3xl text-lg font-medium flex items-center gap-3 hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-play"></i>
+                        Watch the film
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-8 text-sm pt-6">
+                    <div>
+                        <div class="text-3xl font-semibold">18</div>
+                        <div class="text-gray-400">New bands</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold text-emerald-400">99%</div>
+                        <div class="text-gray-400">Water resistant</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold">Up to 36h</div>
+                        <div class="text-gray-400">Battery life</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual -->
+            <div class="relative flex justify-center">
+                <div class="relative">
+                    <!-- Main Watch -->
+                    <img id="main-watch"
+                         src="https://picsum.photos/id/1015/800/800"
+                         alt="Apple Watch Series 10"
+                         class="watch-float w-full max-w-[520px] drop-shadow-2xl rounded-[4rem]">
+
+                    <!-- Floating badges -->
+                    <div class="absolute -top-8 -right-8 bg-white/95 text-black text-sm font-medium px-5 py-3 rounded-3xl shadow-xl flex items-center gap-2 animate-pulse">
+                        <i class="fa-solid fa-heart-pulse text-red-500"></i>
+                        <div>
+                            <div class="font-semibold">Heart Rate</div>
+                            <div class="text-xs text-emerald-600">72 BPM • Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-6 -left-8 bg-black/80 backdrop-blur-md border border-white/20 px-6 py-4 rounded-3xl text-sm">
+                        <div class="flex items-center gap-4">
+                            <div class="text-4xl">🏃</div>
+                            <div>
+                                <div class="font-semibold">Just closed your rings</div>
+                                <div class="text-emerald-400 text-xs">3 days in a row 🔥</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center gap-2 text-xs text-gray-500">
+            <div class="w-6 h-10 border-2 border-gray-400 rounded-full flex items-center justify-center">
+                <div class="w-1 h-3 bg-gray-400 rounded-full animate-scroll"></div>
+            </div>
+            <span>Scroll for more</span>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-semibold tracking-tight">Innovation at your wrist.</h2>
+                <p class="text-gray-400 mt-4 text-xl">Every detail has been designed for performance.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-zinc-900 rounded-3xl p-8 group">
+                    <div class="h-80 flex items-center justify-center bg-gradient-to-br from-blue-900/30 to-transparent rounded-2xl mb-8 overflow-hidden">
+                        <img src="https://picsum.photos/id/201/400/400"
+                             class="w-64 transition-transform group-hover:scale-110 duration-700"
+                             alt="Health">
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Health. Reimagined.</h3>
+                    <p class="text-gray-400">Advanced sensors detect irregular heart rhythms, sleep stages, blood oxygen levels, and more.</p>
+                    <div class="mt-6 text-blue-400 text-sm flex items-center gap-2">
+                        Learn more <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card bg-zinc-900 rounded-3xl p-8 group">
+                    <div class="h-80 flex items-center justify-center bg-gradient-to-br from-purple-900/30 to-transparent rounded-2xl mb-8 overflow-hidden">
+                        <img src="https://picsum.photos/id/180/400/400"
+                             class="w-64 transition-transform group-hover:scale-110 duration-700"
+                             alt="Fitness">
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Fitness that moves with you.</h3>
+                    <p class="text-gray-400">New running form metrics, training load, and the most advanced workout experience ever.</p>
+                    <div class="mt-6 text-blue-400 text-sm flex items-center gap-2">
+                        Learn more <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card bg-zinc-900 rounded-3xl p-8 group">
+                    <div class="h-80 flex items-center justify-center bg-gradient-to-br from-rose-900/30 to-transparent rounded-2xl mb-8 overflow-hidden">
+                        <img src="https://picsum.photos/id/251/400/400"
+                             class="w-64 transition-transform group-hover:scale-110 duration-700"
+                             alt="Smart">
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-3">Smarter than ever.</h3>
+                    <p class="text-gray-400">Double tap gesture, faster Siri, and the brightest display Apple has ever made.</p>
+                    <div class="mt-6 text-blue-400 text-sm flex items-center gap-2">
+                        Learn more <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY / ANIMATED SHOWCASE -->
+    <section class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-semibold text-center mb-16">Designed to be noticed.</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div onclick="pickBand('ti')" class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer">
+                    <img src="https://picsum.photos/id/1015/600/600"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         alt="Titanium">
+                    <div class="absolute bottom-6 left-6 text-2xl font-medium">Titanium</div>
+                </div>
+                <div onclick="pickBand('oc')" class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer">
+                    <img src="https://picsum.photos/id/201/600/600"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         alt="Ocean">
+                    <div class="absolute bottom-6 left-6 text-2xl font-medium">Ocean Band</div>
+                </div>
+                <div onclick="pickBand('sp')" class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer">
+                    <img src="https://picsum.photos/id/180/600/600"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         alt="Sport">
+                    <div class="absolute bottom-6 left-6 text-2xl font-medium">Sport Loop</div>
+                </div>
+                <div onclick="pickBand('mi')" class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer">
+                    <img src="https://picsum.photos/id/251/600/600"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         alt="Milanese">
+                    <div class="absolute bottom-6 left-6 text-2xl font-medium">Milanese Loop</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUY / FINAL CTA -->
+    <section id="buy-section" class="py-28 bg-zinc-900">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <div class="text-emerald-400 text-sm tracking-[3px] uppercase font-medium mb-4">Starting at $399</div>
+            <h2 class="text-6xl font-semibold tracking-tighter mb-6">Ready to upgrade your wrist?</h2>
+            <p class="text-xl text-gray-400 max-w-md mx-auto">Choose your style, size, and finish. Free engraving available.</p>
+
+            <div class="mt-12 flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="go('checkout')"
+                        class="bg-white text-black text-xl px-16 py-7 rounded-3xl font-semibold hover:bg-gray-100 transition-all active:scale-95">
+                    Buy Apple Watch
+                </button>
+
+                <button class="border border-white/40 text-xl px-10 py-7 rounded-3xl font-medium hover:bg-white/5 transition-colors">
+                    Learn more
+                </button>
+            </div>
+
+            <div class="mt-16 text-xs text-gray-500 flex justify-center gap-8">
+                <div>1-year limited warranty</div>
+                <div>Free shipping</div>
+                <div>30-day returns</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-xs text-gray-500">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>© 2026 Demo Apple Watch Landing Page</div>
+                <div class="flex gap-6 mt-6 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy</a>
+                    <a href="#" class="hover:text-white">Legal</a>
+                    <a href="#" onclick="event.preventDefault();go('contact')" class="hover:text-white">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- CHECKOUT PAGE -->
+    <div class="view" id="v-checkout"><div class="pt-28 pb-20 max-w-6xl mx-auto px-6">
+        <h2 class="text-5xl font-semibold tracking-tighter">Checkout</h2>
+        <div class="mt-5 mb-8 bg-yellow-500/10 border border-yellow-500/40 text-yellow-300 text-sm px-4 py-3 rounded-2xl">⚠️ Demo mode: this is a college project. No real payment is taken. Use any fake details.</div>
+        <div class="grid lg:grid-cols-3 gap-8 items-start">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-zinc-900 rounded-3xl p-8">
+                    <h3 class="text-xl font-semibold mb-5">1. Choose your watch</h3>
+                    <div class="text-xs text-gray-400 mb-2">Model</div><div id="o-model" class="flex flex-wrap gap-3"></div>
+                    <div class="text-xs text-gray-400 mt-5 mb-2">Band</div><div id="o-band" class="flex flex-wrap gap-3"></div>
+                    <div class="text-xs text-gray-400 mt-5 mb-2">Case size</div><div id="o-size" class="flex flex-wrap gap-3"></div>
+                </div>
+                <div class="bg-zinc-900 rounded-3xl p-8">
+                    <h3 class="text-xl font-semibold mb-5">2. Your details</h3>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div><label class="text-xs text-gray-400">Full name</label><input id="name" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="Mehak Sharma"></div>
+                        <div><label class="text-xs text-gray-400">Email</label><input id="email" type="email" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="you@example.com"></div>
+                        <div><label class="text-xs text-gray-400">Phone</label><input id="phone" inputmode="numeric" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="10-digit number"></div>
+                        <div><label class="text-xs text-gray-400">PIN code</label><input id="pin" inputmode="numeric" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="140307"></div>
+                        <div class="sm:col-span-2"><label class="text-xs text-gray-400">Address</label><input id="addr" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="House no, street, area"></div>
+                        <div class="sm:col-span-2"><label class="text-xs text-gray-400">City</label><input id="city" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="City"></div>
+                    </div>
+                </div>
+                <div class="bg-zinc-900 rounded-3xl p-8">
+                    <h3 class="text-xl font-semibold mb-5">3. Payment (demo)</h3>
+                    <div id="o-pay" class="flex flex-wrap gap-3 mb-6"></div>
+                    <div id="p-card">
+                        <div class="rounded-2xl p-5 h-40 mb-5 flex flex-col justify-between bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 shadow-xl">
+                            <div class="text-sm font-medium"><i class="fa-regular fa-credit-card"></i> DEMO CARD</div>
+                            <div id="cv-n" class="text-xl tracking-[3px] font-mono">•••• •••• •••• ••••</div>
+                            <div class="flex justify-between text-sm"><span id="cv-h">YOUR NAME</span><span id="cv-e">MM/YY</span></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="col-span-2"><label class="text-xs text-gray-400">Card number</label><input id="cn" inputmode="numeric" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="4111 1111 1111 1111"></div>
+                            <div><label class="text-xs text-gray-400">Expiry</label><input id="ce" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="MM/YY"></div>
+                            <div><label class="text-xs text-gray-400">CVV</label><input id="cc" type="password" inputmode="numeric" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="•••"></div>
+                        </div>
+                    </div>
+                    <div id="p-upi" class="hidden"><label class="text-xs text-gray-400">UPI ID</label><input id="upi" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="name@upi"></div>
+                    <div id="p-cod" class="hidden text-gray-400">Pay in cash when your watch is delivered. Nothing to enter.</div>
+                </div>
+            </div>
+            <div class="bg-zinc-900 rounded-3xl p-8 lg:sticky lg:top-24">
+                <h3 class="text-xl font-semibold mb-5 text-center">Order summary</h3>
+                <img id="pv" src="https://picsum.photos/id/1015/400/400" class="w-40 h-40 object-cover rounded-3xl mx-auto mb-4" alt="Watch">
+                <div id="s-name" class="text-center font-semibold text-lg"></div>
+                <div id="s-sub" class="text-center text-gray-400 text-sm mb-5"></div>
+                <div class="flex gap-2"><input id="cp" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 outline-none focus:border-white transition-colors" placeholder="Coupon (try MEHAK10)"><button onclick="coupon()" class="bg-zinc-700 hover:bg-zinc-600 px-5 rounded-xl text-sm">Apply</button></div>
+                <div id="cpm" class="text-xs mt-2 min-h-[16px]"></div>
+                <div class="mt-3 space-y-2 text-sm text-gray-300">
+                    <div class="flex justify-between"><span>Subtotal</span><span id="l1"></span></div>
+                    <div class="flex justify-between"><span>Discount</span><span id="l2"></span></div>
+                    <div class="flex justify-between"><span>Tax (8%)</span><span id="l3"></span></div>
+                    <div class="flex justify-between"><span>Shipping</span><span class="text-emerald-400">FREE</span></div>
+                    <div class="flex justify-between text-xl font-semibold text-white border-t border-white/10 pt-4 mt-3"><span>Total</span><span id="l4"></span></div>
+                </div>
+                <button onclick="pay()" class="mt-6 w-full bg-white text-black text-lg py-4 rounded-3xl font-semibold hover:scale-105 transition-transform active:scale-95">Pay Now (Demo)</button>
+            </div>
+        </div>
+    </div></div>
+
+    <!-- SUCCESS PAGE -->
+    <div class="view" id="v-ok"><div class="pt-32 pb-20 max-w-xl mx-auto px-6 text-center">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-300 flex items-center justify-center text-5xl mx-auto mb-6" style="animation:pop .6s cubic-bezier(.3,1.6,.5,1)">✓</div>
+        <h2 class="text-5xl font-semibold tracking-tighter">Order placed!</h2>
+        <p class="text-gray-400 mt-3">Thank you, <b id="k-n" class="text-white"></b>. This was a demo order, nothing was charged.</p>
+        <div class="bg-zinc-900 rounded-3xl p-6 mt-8 text-left text-sm space-y-3">
+            <div class="flex justify-between"><span class="text-gray-400">Order ID</span><b id="k-id"></b></div>
+            <div class="flex justify-between gap-6"><span class="text-gray-400">Item</span><b id="k-it" class="text-right"></b></div>
+            <div class="flex justify-between"><span class="text-gray-400">Payment</span><b id="k-pm"></b></div>
+            <div class="flex justify-between gap-6"><span class="text-gray-400">Deliver to</span><b id="k-ad" class="text-right"></b></div>
+            <div class="flex justify-between"><span class="text-gray-400">Estimated delivery</span><b id="k-dt"></b></div>
+            <div class="flex justify-between text-xl font-semibold border-t border-white/10 pt-4"><span>Total paid</span><span id="k-t"></span></div>
+        </div>
+        <div class="mt-8 flex gap-4 justify-center flex-wrap">
+            <button onclick="go('home')" class="bg-white text-black px-10 py-4 rounded-3xl font-semibold hover:scale-105 transition-transform">Back to Home</button>
+            <button onclick="go('contact')" class="border border-white/50 px-10 py-4 rounded-3xl font-medium hover:bg-white/10">Contact</button>
+        </div>
+    </div></div>
+
+    <!-- CONTACT PAGE -->
+    <div class="view" id="v-contact"><div class="min-h-screen flex items-center justify-center px-5 pt-24 pb-12" style="background:radial-gradient(circle at 20% 20%,rgba(99,102,241,.35),transparent 40%),radial-gradient(circle at 80% 80%,rgba(236,72,153,.3),transparent 40%),#050505">
+        <div class="idborder p-[3px] rounded-[2rem] w-full max-w-xl">
+            <div class="bg-zinc-950 rounded-[1.9rem] px-8 py-12 text-center">
+                <div class="glowav w-28 h-28 rounded-full bg-gradient-to-br from-blue-400 via-purple-400 to-pink-400 flex items-center justify-center text-5xl font-bold text-black mx-auto mb-6 watch-float">MS</div>
+                <div class="text-xs tracking-[4px] text-purple-400 font-medium mb-3">CONTACT · PROJECT DEVELOPER</div>
+                <h2 class="text-5xl md:text-6xl font-semibold tracking-tighter bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">MEHAK SHARMA</h2>
+                <div class="mt-8 space-y-3 text-left">
+                    <div class="feature-card flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4"><i class="fa-solid fa-graduation-cap text-2xl text-blue-400"></i><div><div class="text-[11px] tracking-[2px] text-gray-400">STUDENT OF</div><div class="font-semibold">CEC CGC LANDRAN</div></div></div>
+                    <div class="feature-card flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-4"><i class="fa-solid fa-microchip text-2xl text-purple-400"></i><div><div class="text-[11px] tracking-[2px] text-gray-400">DEPARTMENT</div><div class="font-semibold">DEPT. OF EMERGING TECHNOLOGIES</div></div></div>
+                </div>
+                <div class="inline-block mt-8 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 text-black font-bold tracking-[2px] px-8 py-3 rounded-full">ROLL NO: 2555797</div>
+                <div class="mt-8"><button onclick="go('home')" class="bg-white text-black px-10 py-4 rounded-3xl font-semibold hover:scale-105 transition-transform">← Back to Home</button></div>
+            </div>
+        </div>
+    </div></div>
+
+    <div id="ovl" class="fixed inset-0 bg-black/90 z-[200] hidden items-center justify-center text-center"><div><div class="w-14 h-14 border-4 border-zinc-700 border-t-purple-400 rounded-full mx-auto mb-5" style="animation:sp 1s linear infinite"></div><h3 class="text-xl font-semibold">Processing demo payment…</h3></div></div>
+
+    <script>
+
+        // ===== Page navigation + checkout (added) =====
+        const $ = id => document.getElementById(id);
+        const M = {s10:{n:'Series 10',p:399}, u2:{n:'Ultra 2',p:799}, se:{n:'SE',p:249}};
+        const B = {ti:['Titanium',1015], oc:['Ocean Band',201], sp:['Sport Loop',180], mi:['Milanese Loop',251]};
+        const P = {card:'💳 Card', upi:'📱 UPI', cod:'💵 Cash on Delivery'};
+        const S = {m:'s10', b:'ti', z:'42mm', p:'card', off:0};
+        function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on', e.id==='v-'+v)); window.scrollTo(0,0); if(v==='checkout') render();}
+        function pick(m){S.m=m; go('checkout');}
+        function pickBand(b){S.b=b; go('checkout');}
+        const usd = n => '$'+n.toFixed(2);
+        const optCls = on => 'px-5 py-3 rounded-2xl border text-sm transition-colors '+(on?'border-white bg-white/10':'border-zinc-700 bg-zinc-800 hover:bg-zinc-700');
+        function opts(id, items, key){$(id).innerHTML = items.map(([k,l])=>`<button class="${optCls(S[key]===k)}" onclick="S.${key}='${k}';render()">${l}</button>`).join('');}
+        function totals(){const sub=M[S.m].p+(S.z==='46mm'?30:0), d=sub*S.off, tax=(sub-d)*.08; return {sub,d,tax,tot:sub-d+tax};}
+        function render(){
+            opts('o-model', Object.entries(M).map(([k,v])=>[k,`${v.n} · $${v.p}`]), 'm');
+            opts('o-band', Object.entries(B).map(([k,v])=>[k,v[0]]), 'b');
+            opts('o-size', [['42mm','42mm'],['46mm','46mm (+$30)']], 'z');
+            opts('o-pay', Object.entries(P), 'p');
+            ['card','upi','cod'].forEach(k=>$('p-'+k).classList.toggle('hidden', S.p!==k));
+            const t=totals();
+            $('pv').src='https://picsum.photos/id/'+B[S.b][1]+'/400/400';
+            $('s-name').textContent='Apple Watch '+M[S.m].n; $('s-sub').textContent=B[S.b][0]+' · '+S.z;
+            $('l1').textContent=usd(t.sub); $('l2').textContent=t.d?'-'+usd(t.d):'$0.00'; $('l3').textContent=usd(t.tax); $('l4').textContent=usd(t.tot);
+        }
+        function coupon(){const ok=$('cp').value.trim().toUpperCase()==='MEHAK10'; S.off=ok?.1:0; $('cpm').style.color=ok?'#34d399':'#f87171'; $('cpm').textContent=ok?'✔ 10% discount applied!':'Invalid coupon code'; render();}
+        $('cn').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim(); $('cv-n').textContent=e.target.value||'•••• •••• •••• ••••';};
+        $('ce').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4); if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2); e.target.value=v; $('cv-e').textContent=v||'MM/YY';};
+        $('name').oninput=e=>{$('cv-h').textContent=(e.target.value||'YOUR NAME').toUpperCase();};
+        function bad(id,c){$(id).classList.toggle('err',c); return c;}
+        function pay(){
+            const e=[bad('name',$('name').value.trim().length<2), bad('email',!/^\S+@\S+\.\S+$/.test($('email').value)), bad('phone',!/^\d{10}$/.test($('phone').value)), bad('pin',!/^\d{6}$/.test($('pin').value)), bad('addr',$('addr').value.trim().length<5), bad('city',$('city').value.trim().length<2)];
+            if(S.p==='card') e.push(bad('cn',$('cn').value.replace(/\s/g,'').length!==16), bad('ce',!/^\d\d\/\d\d$/.test($('ce').value)), bad('cc',!/^\d{3,4}$/.test($('cc').value)));
+            if(S.p==='upi') e.push(bad('upi',!/^[\w.\-]+@\w+$/.test($('upi').value)));
+            if(e.some(Boolean)){alert('Please fix the highlighted fields (demo data is fine).'); return;}
+            $('ovl').classList.remove('hidden'); $('ovl').classList.add('flex');
+            setTimeout(()=>{
+                $('ovl').classList.add('hidden'); $('ovl').classList.remove('flex');
+                const t=totals(), d=new Date(Date.now()+5*864e5);
+                $('k-n').textContent=$('name').value.trim(); $('k-id').textContent='AW-'+Math.floor(100000+Math.random()*900000);
+                $('k-it').textContent=`Watch ${M[S.m].n} · ${B[S.b][0]} · ${S.z}`; $('k-pm').textContent=P[S.p];
+                $('k-ad').textContent=`${$('addr').value}, ${$('city').value} - ${$('pin').value}`; $('k-dt').textContent=d.toDateString(); $('k-t').textContent=usd(t.tot);
+                go('ok');
+            },2200);
+        }
+
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        });
+
+        // Simple video modal simulation
+        function watchVideo() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/95 flex items-center justify-center z-[100]';
+            modal.innerHTML = `
+                <div class="max-w-4xl w-full mx-6">
+                    <div class="flex justify-end mb-4">
+                        <button onclick="this.closest('.fixed').remove()" class="text-white text-4xl hover:text-gray-400">×</button>
+                    </div>
+                    <div class="bg-zinc-900 aspect-video flex items-center justify-center rounded-3xl">
+                        <div class="text-center">
+                            <i class="fa-solid fa-play-circle text-8xl text-white/80 mb-6"></i>
+                            <p class="text-2xl">Apple Watch Series 10 — Official Film</p>
+                            <p class="text-gray-400 mt-2">(Imagine stunning cinematic footage here)</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== "INPUT") {
+                e.preventDefault();
+                alert("🔍 Search coming soon in full version");
+            }
+        });
+
+        console.log("%c✅ Apple Watch Landing Page ready! Built with Tailwind + smooth animations.", "color: #0071e3; font-family: monospace");
+    </script>
+</body>
+</html>'''
+
+open("apple-watch-project.html", "w", encoding="utf-8").write(page)   # also saves the file
+
+display(HTML(f'<iframe srcdoc="{_h.escape(page)}" width="100%" height="800" style="border:2px solid #444;border-radius:12px;background:#000"></iframe>'))
