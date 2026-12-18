@@ -50,7 +50,7 @@ If `apple-watch-project.html` has been generated, open it directly in a modern b
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/apple-watch-project.html`.
+Then visit `https://agent-6b254f5e23d8e869e8--mehakssrr-landing-demo.netlify.app/`.
 
 > This is a frontend demonstration only. It does not process real payments or store submitted personal information.
 
@@ -58,8 +58,5 @@ Then visit `http://localhost:8000/apple-watch-project.html`.
 
 Use the **Buy** or **Buy Now** buttons to open the checkout page. Demo coupon code:
 
-```text
-MEHAK10
-```
 
 The coupon applies a 10% discount to the order.
